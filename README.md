@@ -37,6 +37,26 @@ finding, probe oracle, WARP API, Tor lane) is in [`docs/OPENCODE-FREE-TIER-RE.md
 
 ---
 
+## Prebuilt exe
+
+[`dist/KaliCode.exe`](dist/KaliCode.exe) (win-x64) is a single-file portable launcher: no Node or
+repo checkout needed. It carries the whole runtime in an embedded zip (`node.exe`, `engine\`,
+`app\ui\`, `bin\wireproxy.exe`, docs) and on first run extracts it to
+`%LOCALAPPDATA%\KaliCode\runtime`, starts the engine on `http://127.0.0.1:47800`, and opens the UI
+in an Edge app window (falls back to the default browser). State stays in
+`%LOCALAPPDATA%\KaliCode` (logs in `logs\engine.log`).
+
+Two external pieces are still required on the machine: the OpenCode CLI (`opencode` sidecar —
+`npm i -g opencode` or the OpenCode desktop build) and, for the WARP lane, nothing else — the exe
+ships `wireproxy.exe`; Tor sweep additionally looks for a `tor.exe` on PATH or next to the app.
+
+Rebuild it yourself: `powershell -File tools\exe\build.ps1` (needs `node.exe` on PATH and the .NET
+Framework 4.x `csc.exe`). Source: `tools\exe\launcher.cs`. Env overrides:
+`KALICODE_URL` (engine URL), `KALICODE_NO_BROWSER=1` (headless smoke test), `KALICODE_PORT` /
+`KALICODE_LANE_PORT` / `KALICODE_SIDECAR_PORT` / `KALICODE_DATA`.
+
+---
+
 ## Layout
 
 ```

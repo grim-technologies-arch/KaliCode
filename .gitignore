@@ -6,3 +6,7 @@ node_modules/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# installer build staging / release-only setup exe
+tools/installer/stage/
+dist/*Setup*.exe

@@ -37,23 +37,30 @@ finding, probe oracle, WARP API, Tor lane) is in [`docs/OPENCODE-FREE-TIER-RE.md
 
 ---
 
-## Prebuilt exe
+## Install & prebuilt builds
 
-[`dist/KaliCode.exe`](dist/KaliCode.exe) (win-x64) is a single-file portable launcher: no Node or
-repo checkout needed. It carries the whole runtime in an embedded zip (`node.exe`, `engine\`,
-`app\ui\`, `bin\wireproxy.exe`, docs) and on first run extracts it to
-`%LOCALAPPDATA%\KaliCode\runtime`, starts the engine on `http://127.0.0.1:47800`, and opens the UI
-in an Edge app window (falls back to the default browser). State stays in
-`%LOCALAPPDATA%\KaliCode` (logs in `logs\engine.log`).
+Releases: <https://github.com/grim-technologies-arch/KaliCode/releases> (tag `v1.0.0` carries both
+assets below).
 
-Two external pieces are still required on the machine: the OpenCode CLI (`opencode` sidecar —
-`npm i -g opencode` or the OpenCode desktop build) and, for the WARP lane, nothing else — the exe
-ships `wireproxy.exe`; Tor sweep additionally looks for a `tor.exe` on PATH or next to the app.
+- **Installer** — `KaliCode-Setup-1.0.0.exe` (Inno Setup 6, per-user, no admin prompt). Installs
+  the unpacked app to `%LOCALAPPDATA%\Programs\KaliCode` (`KaliCode.exe` local launcher + `node.exe`
+  + `engine\` + `app\ui\` + `bin\wireproxy.exe`), creates Start Menu and optional Desktop shortcuts,
+  registers an uninstaller in Apps & Features. Source: `tools\installer\kalicode.iss`,
+  rebuild with `powershell -File tools\installer\build-setup.ps1` (needs Inno Setup 6 ISCC.exe).
+- **Portable exe** — [`dist/KaliCode.exe`](dist/KaliCode.exe) (win-x64), single file, no Node or
+  repo checkout needed. It carries the whole runtime in an embedded zip and on first run extracts
+  it to `%LOCALAPPDATA%\KaliCode\runtime`, starts the engine on `http://127.0.0.1:47800`, and opens
+  the UI in an Edge app window (falls back to the default browser). Rebuild with
+  `powershell -File tools\exe\build.ps1`; source `tools\exe\launcher.cs`. The same launcher binary
+  runs in "local" mode when `node.exe` + `engine\` sit beside it (installed layout).
 
-Rebuild it yourself: `powershell -File tools\exe\build.ps1` (needs `node.exe` on PATH and the .NET
-Framework 4.x `csc.exe`). Source: `tools\exe\launcher.cs`. Env overrides:
-`KALICODE_URL` (engine URL), `KALICODE_NO_BROWSER=1` (headless smoke test), `KALICODE_PORT` /
-`KALICODE_LANE_PORT` / `KALICODE_SIDECAR_PORT` / `KALICODE_DATA`.
+Both keep state in `%LOCALAPPDATA%\KaliCode` (`logs\engine.log` + per-port
+`logs\engine-<port>-stdout.log` / `-stderr.log`). One external piece is still required on the
+machine: the OpenCode CLI (`opencode` sidecar — `npm i -g opencode` or the OpenCode desktop build).
+The WARP lane ships `wireproxy.exe`; Tor sweep additionally looks for a `tor.exe` on PATH.
+
+Env overrides: `KALICODE_URL` (engine URL), `KALICODE_NO_BROWSER=1` (headless smoke test),
+`KALICODE_PORT` / `KALICODE_LANE_PORT` / `KALICODE_SIDECAR_PORT` / `KALICODE_DATA`.
 
 ---
 

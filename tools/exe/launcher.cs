@@ -37,7 +37,10 @@ static class KaliCodeLauncher
             string baseDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KaliCode");
             Directory.CreateDirectory(baseDir);
             string stamp = Assembly.GetExecutingAssembly().ManifestModule.ModuleVersionId.ToString("N");
-            string runtime = EnsureRuntime(baseDir, stamp);
+            // Installed layout (Inno Setup copy): node.exe + engine\ sit beside the exe, use them as-is.
+            // Portable layout (embedded resource): extract the carried zip into %LOCALAPPDATA%\KaliCode\runtime.
+            string runtime = LocalRuntime();
+            if (runtime == null) runtime = EnsureRuntime(baseDir, stamp);
 
             bool up = EngineUp(url);
             if (!up)
@@ -46,8 +49,12 @@ static class KaliCodeLauncher
                 Directory.CreateDirectory(logDir);
                 string node = Path.Combine(runtime, "node.exe");
                 string entry = Path.Combine(runtime, "engine", "kalicode.mjs");
-                string outLog = Path.Combine(logDir, "engine-stdout.log");
-                string errLog = Path.Combine(logDir, "engine-stderr.log");
+                // Per-port log files: cmd >> opens without write sharing, so a second engine (test port)
+                // must not reuse the log handles the live instance's cmd holds.
+                int port = 47800;
+                try { port = new Uri(url).Port; } catch { }
+                string outLog = Path.Combine(logDir, "engine-" + port + "-stdout.log");
+                string errLog = Path.Combine(logDir, "engine-" + port + "-stderr.log");
                 // cmd gives the hidden node child valid file handles for stdout/stderr (no console, no pipe).
                 string cmdArgs = "/c \"\"" + node + "\" \"" + entry + "\" up >> \"" + outLog + "\" 2>> \"" + errLog + "\"\"";
                 var psi = new ProcessStartInfo("cmd.exe", cmdArgs);
@@ -59,7 +66,7 @@ static class KaliCodeLauncher
             }
             if (!up)
             {
-                Fail("KaliCode engine did not answer at " + url + " within 60 seconds.\r\nCheck " + Path.Combine(baseDir, "logs", "engine.log") + " and engine-stderr.log, then run the engine by hand:\r\nnode \"" + Path.Combine(runtime, "engine", "kalicode.mjs") + "\" up");
+                Fail("KaliCode engine did not answer at " + url + " within 60 seconds.\r\nCheck " + Path.Combine(baseDir, "logs", "engine.log") + " and engine-" + new Uri(url).Port + "-stderr.log, then run the engine by hand:\r\nnode \"" + Path.Combine(runtime, "engine", "kalicode.mjs") + "\" up");
                 return 1;
             }
             if (Environment.GetEnvironmentVariable("KALICODE_NO_BROWSER") == "1") return 0;
@@ -82,6 +89,17 @@ static class KaliCodeLauncher
             return;
         }
         MessageBox.Show(message, "KaliCode", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+
+    static string LocalRuntime()
+    {
+        try
+        {
+            string dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            if (File.Exists(Path.Combine(dir, "node.exe")) && File.Exists(Path.Combine(dir, "engine", "kalicode.mjs"))) return dir;
+        }
+        catch { }
+        return null;
     }
 
     static string EnsureRuntime(string baseDir, string stamp)

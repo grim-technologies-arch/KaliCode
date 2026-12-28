@@ -1,5 +1,26 @@
 # KaliCode
 
+```
+                            .:::::.
+                    :-+*x##%@@@@@@@%##x*+-:
+                :+x#@%#x*+=--:::::--=+*x#%@#x+:
+             =*#@#x+-.-:..  =+Xxxx-   :.-:-+x#@#*=
+          -x%%x=:::=:=:.  x*XX@%#%xX=  ::-=:-::=x%%x-
+       :*#%x=::=:-=:=-. .#*@%@%Xx@@X%+: .=:=-:=:-:=x%#*:
+     -x@X=:-=:=:-=:=-:  xx@@x*x*x+x@X%*  .=-:=:--:=::=X@x-
+   -X@x:-:-=:=:-=:=-:: =*#@*%@@+  %x%#X+ :-:=:--:=:-=:-:x@X-
+ -X%*::=:-=:=:-=:=---  xX@###@@+   %X#X* .:=:--:=:-=:=:--.*%X-
+ %*:-:=:--:=:-=:=--=:. X@@X# =-    X*%**  -:--:=:-=:=:-=:=::*%
+ -X@x-:--:=:-=:=--=:-. x#@X*       xx##x .:--:=:-=:=:-=:--x@X-
+   -x@X=.-:-=:=--=:=-. =*@#Xx     x#x@#+ .--:=:--:=:--.=X@x-
+     :*#%x--:=--=:=-:-  X*@xX##@##X#@%*  :-:=:--:=::-x%#*:
+        =x%#*=:-:=-:=:: .#*@%X@%X#@##*. :-:=:--:-=*#%x=
+           =x%%X+-:-:--.  **XX%@#%xX=  :-:-::-+X%%x=
+              -*X%%#x+=:.   =+xX*x=   .:=+x#%%X*-
+                  -+xX%@@%#XxxxxxxxX#%@@%Xx+-
+                       :-=+***xxx***+=-:
+```
+
 A modded OpenCode desktop shell + free-tier limit bypass + Auto JB presets + built-in RE/cracking
 specialization, rebuilt from the opencode-infinite idea with a different, cleaner UI. Everything
 runs locally on this machine.

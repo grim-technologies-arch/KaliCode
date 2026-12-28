@@ -1,26 +1,5 @@
 # KaliCode
 
-```
-                            .:::::.
-                    :-+*x##%@@@@@@@%##x*+-:
-                :+x#@%#x*+=--:::::--=+*x#%@#x+:
-             =*#@#x+-.-:..  =+Xxxx-   :.-:-+x#@#*=
-          -x%%x=:::=:=:.  x*XX@%#%xX=  ::-=:-::=x%%x-
-       :*#%x=::=:-=:=-. .#*@%@%Xx@@X%+: .=:=-:=:-:=x%#*:
-     -x@X=:-=:=:-=:=-:  xx@@x*x*x+x@X%*  .=-:=:--:=::=X@x-
-   -X@x:-:-=:=:-=:=-:: =*#@*%@@+  %x%#X+ :-:=:--:=:-=:-:x@X-
- -X%*::=:-=:=:-=:=---  xX@###@@+   %X#X* .:=:--:=:-=:=:--.*%X-
- %*:-:=:--:=:-=:=--=:. X@@X# =-    X*%**  -:--:=:-=:=:-=:=::*%
- -X@x-:--:=:-=:=--=:-. x#@X*       xx##x .:--:=:-=:=:-=:--x@X-
-   -x@X=.-:-=:=--=:=-. =*@#Xx     x#x@#+ .--:=:--:=:--.=X@x-
-     :*#%x--:=--=:=-:-  X*@xX##@##X#@%*  :-:=:--:=::-x%#*:
-        =x%#*=:-:=-:=:: .#*@%X@%X#@##*. :-:=:--:-=*#%x=
-           =x%%X+-:-:--.  **XX%@#%xX=  :-:-::-+X%%x=
-              -*X%%#x+=:.   =+xX*x=   .:=+x#%%X*-
-                  -+xX%@@%#XxxxxxxxX#%@@%Xx+-
-                       :-=+***xxx***+=-:
-```
-
 A modded OpenCode desktop shell + free-tier limit bypass + Auto JB presets + built-in RE/cracking
 specialization, rebuilt from the opencode-infinite idea with a different, cleaner UI. Everything
 runs locally on this machine.
@@ -55,6 +34,24 @@ Four pieces:
 
 The reverse-engineering write-up for the free tier (request shape, headers, the client-gating
 finding, probe oracle, WARP API, Tor lane) is in [`docs/OPENCODE-FREE-TIER-RE.md`](docs/OPENCODE-FREE-TIER-RE.md).
+
+## UI showcase
+
+The modded KaliCode shell (dark monochrome, ASCII eye hero, React PromptBar composer):
+
+![KaliCode welcome screen](docs/showcase/welcome.png)
+
+Auto JB — preset picker (`Carrier`, `KaliCode Core`, `Zero Refusal`), project directory, live activity log:
+
+![Auto JB preset modal](docs/showcase/auto-jb.png)
+
+Settings — Engine page (OpenCode connection, directory, models/agents, exit lane, /64 prefix, Auto JB state):
+
+![Settings — Engine](docs/showcase/settings-engine.png)
+
+Settings — Appearance (compact chats, larger text, solid surfaces, reduce motion):
+
+![Settings — Appearance](docs/showcase/settings.png)
 
 ---
 

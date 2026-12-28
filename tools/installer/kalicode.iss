@@ -50,6 +50,5 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\KaliCode.exe"; WorkingDir: "{
 [Run]
 Filename: "{app}\KaliCode.exe"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
-[UninstallDelete]
-; portable-exe extraction dir (unused by the installed layout, reclaim it on uninstall)
-Type: filesandordirs; Name: "{localappdata}\KaliCode\runtime"
+; NOTE: no [UninstallDelete] for {localappdata}\KaliCode\runtime — a portable-exe copy may be
+; running from that folder; Inno would delete it out from under the live engine (observed).

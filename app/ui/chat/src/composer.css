@@ -1,0 +1,122 @@
+#pb-field {
+  --pb-radius: 22px;
+  --pb-ink: #eeeef0;
+  --pb-bg: #1a1a1d;
+  --pb-hover: #ffffff10;
+  --pb-muted: #aaaab1;
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--pb-ink);
+  background: var(--pb-bg);
+  border-radius: var(--pb-radius);
+  box-shadow: inset 0 0 0 1px #ffffff21, inset 0 1px #ffffff08, 0 7px 24px -10px #0008;
+  transition: box-shadow .16s;
+}
+#pb-field:focus-within { box-shadow: inset 0 0 0 1px #ffffff40, 0 7px 24px -10px #0008; }
+#composer-wrap { z-index: 3; }
+#composer-wrap:has(.composer-panel,.prompt-bar__menu) ~ #quick-actions { visibility: hidden; }
+#attachments { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px 0; max-height: 104px; overflow-y: auto; }
+#composer .prompt-bar__field { background: transparent; gap: 11px; box-shadow: none; outline: none; }
+#composer .prompt-bar__menu { border: 1px solid #ffffff18; border-radius: 13px; overscroll-behavior: contain; }
+#composer .prompt-bar__bar { gap: 2px; reading-flow: flex-visual; }
+#composer .prompt-bar__input { padding-inline: 11px; font-size: 14px; letter-spacing: -.01em; }
+#composer .prompt-bar__input::placeholder { font-size: 12.5px; color: #86868f; font-weight: 400; }
+#composer .prompt-bar__pick { height: 30px; min-width: 0; font-size: 12.5px; font-weight: 500; padding-inline: 6px; }
+#composer .prompt-bar__menu[data-kind=model] { left: auto; right: clamp(0px,var(--model-right,135px),max(0px,100% - 288px)); width: min(288px,100%); }
+#composer .prompt-bar__menu[data-kind=effort] { left: auto; margin: 0; right: clamp(0px,var(--effort-right,65px),max(0px,100% - 255px)); width: min(255px,100%); }
+#composer .prompt-bar__menu[data-kind=slash] { width: min(365px,100%); }
+#composer .prompt-bar__menu[data-kind=at] { width: min(250px,100%); max-height: min(24dvh,164px); }
+#composer .prompt-bar__menu[data-kind=at] .prompt-bar__row { height: 30px; font-size: 12px; }
+#composer .prompt-bar__pick > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#composer .prompt-bar__light[data-on], #composer .prompt-bar__tint[data-max] { opacity: .06; filter: grayscale(1); }
+#composer .prompt-bar__pick[data-max], #composer .prompt-bar__effort-track { filter: grayscale(1); }
+#composer .prompt-bar__row-desc, #composer .prompt-bar__row-name { min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+#composer .prompt-bar__row-name { flex: 0 1 auto; }
+#composer .prompt-bar__row-desc { color: #a8a8ae; }
+/* Portal and PromptBar controls share one toolbar. */
+.compose-accessories { display: contents; }
+#composer .prompt-bar__tool { height: 30px; width: 28px; background: transparent; color: #aaaab1; }
+#btn-autoallow { order: 1; flex: none; margin-left: 6px; }
+.compose-action[data-panel=mention] { order: 2; }
+.compose-action[data-panel=sources] { order: 3; }
+#composer .prompt-bar__spacer { order: 4; }
+#composer #btn-model { order: 5; max-width: min(200px,26cqw); padding-right: 4px; color: #eeeef0; font-size: 13px; font-weight: 560; }
+#btn-model > svg { display: none; }
+.compose-action[data-panel=context] { order: 6; min-width: 19px; padding: 0 2px; color: #88a8e4; }
+#btn-agent { order: 7; padding: 0 5px; max-width: 106px; }
+#composer .prompt-bar__pick[aria-label="Choose effort"] { order: 8; }
+#btn-agent span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; text-transform: capitalize; }
+#btn-agent svg { color: var(--faint); flex: none; }
+
+.compose-action, .agent-choice, .file-submit, .context-config button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 6px;
+  background: transparent; padding: 0 6px; border: none; border-radius: 7px;
+  color: #a5a5ad; font-size: 12.5px; font-weight: 480; line-height: 1.25;
+  cursor: pointer; min-width: 28px; height: 30px; transition: background-color .14s, color .14s;
+}
+.at-symbol { font-size: 17px; font-weight: 450; line-height: 1; }
+.compose-action[aria-expanded=true], .compose-action[aria-pressed=true], .agent-choice[aria-pressed=true] { color: white; background: #ffffff12; }
+#btn-autoallow[aria-pressed=true] { color: #f4c48b; }
+@media (hover:hover) {
+  .compose-action:hover, .agent-choice:hover, #composer .prompt-bar__tool:hover, .context-config button:hover { color: white; background: #ffffff0e; }
+}
+#composer .voice-pill::before { inset: -2px; }
+#composer .voice-pill { order: 9; flex: none; margin: 0 6px; }
+#composer .voice-pill:not(:hover)[aria-pressed=false] .voice-pill__capsule { background: transparent; box-shadow: none; }
+#composer .prompt-bar__bar:has(.voice-pill[aria-pressed=true]) :is(#btn-agent,[aria-label="Choose effort"]) { display: none; }
+#composer .voice-pill[aria-pressed=true] { margin-left: 110px; }
+#composer .prompt-bar__send, .file-submit { order: 10; border-radius: 50%; height: 30px; width: 30px; flex: none; }
+#composer .prompt-bar__queue { margin-right: 2px; }
+#composer .prompt-bar__send:disabled { background: #303033; color: #71717b; }
+#composer .prompt-bar__send[data-armed], .file-submit { background: #f0f0f1; color: #131315; }
+#composer .prompt-bar__bar:has(.file-submit) .prompt-bar__send { display: none; }
+.file-submit:disabled { opacity: .5; cursor: default; }
+.composer-panel {
+  position: absolute; z-index: 5; right: 0; bottom: calc(100% + 8px);
+  border-radius: 14px; padding: 5px; border: 1px solid #ffffff18; background: #222224;
+  box-shadow: 0 12px 35px #0006; color: #e9e9eb; animation: settle .15s var(--ease-out);
+}
+#welcome:not(.hidden) ~ #composer-wrap .composer-panel { bottom: auto; top: calc(100% + 8px); }
+.panel-context, .panel-agent, .panel-sources { width: min(330px,100%); max-height: min(52dvh,400px); overflow-y: auto; overscroll-behavior: contain; }
+#welcome:not(.hidden) ~ #composer-wrap :is(.panel-agent,.panel-context,.panel-sources) { max-height: min(32dvh,315px); }
+.panel-agent { right: min(var(--agent-right,68px),max(0px,100% - 205px)); width: min(205px,100%); }
+.panel-context { right: min(70px,max(0px,100% - 330px)); }
+.panel-sources { right: auto; left: min(145px,max(0px,100% - 330px)); }
+.agent-choice { padding: 0 8px; width: 100%; gap: 8px; justify-content: start; height: 29px; font-size: 12px; }
+.agent-choice span { text-transform: capitalize; flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.composer-panel p, .composer-panel > small { display: block; margin: 8px 11px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.composer-panel small:empty { display: none; }
+.context-config { padding: 5px 11px; display: flex; align-items: end; gap: 8px; }
+.context-config label { font-size: 12px; flex: 1; min-width: 0; }
+.context-config input { display: block; width: 100%; margin-top: 6px; background: #171718; padding: 7px; border: 1px solid var(--line-strong); border-radius: 7px; }
+.context-config button { flex: none; background: #ffffff0c; }
+.composer-panel .context-meter__panel, .composer-panel .source-stack__panel { box-shadow: none; }
+.panel-mention { left: min(122px,max(0px,100% - 212px)); right: auto; padding: 0; border: none; }
+#composer .mention-deck { font-size: 12px; }
+#composer .mention-deck__field { padding: 4px; gap: 3px; max-height: 90px; overflow-y: auto; }
+#composer .mention-deck__query { height: 24px; padding-left: 4px; flex-basis: 95px; }
+#composer .mention-deck__input { font-size: 12px; }
+#composer .mention-deck__toggle { height: 22px; width: 22px; }
+#composer .mention-deck__menu { padding: 4px; max-height: min(21dvh,155px); overflow: auto; }
+#composer .mention-deck__option { height: 29px; padding: 0 6px; gap: 7px; font-size: 12px; }
+#composer .mention-deck__badge { width: 19px !important; height: 19px !important; border-radius: 5px !important; }
+#composer .mention-deck svg { max-width: 14px; }
+#composer .mention-deck__chip { height: 22px; font-size: 11px; }
+#composer .mention-deck__name { max-width: 95px; }
+.file-preview { font: 12px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+@container (width < 665px) {
+  #btn-agent { max-width: 80px; }
+  #btn-autoallow span { display: none; }
+  #composer .prompt-bar__pick[aria-label="Choose effort"] { max-width: 80px; }
+  #composer .voice-pill { margin-right: 1px; }
+}
+@container (width < 490px) {
+  #composer .prompt-bar__bar { flex-wrap: wrap; }
+  #composer .prompt-bar__spacer { flex: 1 0 100%; height: 0; }
+  #composer .prompt-bar__send, .file-submit { margin-left: auto; }
+}
+@media (prefers-reduced-transparency:no-preference) {
+  #pb-field { background: #1b1b1bea; backdrop-filter: blur(24px); }
+  .composer-panel, #composer .prompt-bar__menu { background: #222224f5; backdrop-filter: blur(20px); }
+}

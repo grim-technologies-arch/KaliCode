@@ -1,0 +1,13 @@
+{
+  "name": "kalicode-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KaliCode desktop — modded OpenCode shell with limit bypass and Auto JB",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^45.8.2"
+  }
+}

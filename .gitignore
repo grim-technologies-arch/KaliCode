@@ -1,0 +1,8 @@
+# dependencies — install with `npm install` in app/ (Electron) and app/ui/chat/ (UI build)
+node_modules/
+
+# runtime / log noise
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

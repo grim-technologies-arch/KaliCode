@@ -1,0 +1,20 @@
+{
+  "name": "kalicode-chat",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/index.jsx --bundle --jsx=automatic --minify --legal-comments=linked --outfile=../chat-view.js"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "4.3.3",
+    "@hugeicons/react": "1.1.10",
+    "highlight.js": "11.13.0",
+    "motion": "12.23.12",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

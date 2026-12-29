@@ -1,7 +1,8 @@
 # language: PowerShell, file: tools/installer/build-setup.ps1
 # Builds dist\KaliCode-Setup-1.0.0.exe with Inno Setup 6 (ISCC.exe).
 # Stages an installed layout: local launcher exe (launcher.cs, no embedded zip) + node.exe
-# + engine\ + app\ui\ + bin\ + docs\. Per-user install to %LOCALAPPDATA%\Programs\KaliCode.
+# + engine\ + app\ (Electron desktop shell, with app\node_modules\electron\dist) + app\ui\ + bin\ + docs\.
+# Per-user install to %LOCALAPPDATA%\Programs\KaliCode.
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 $stage = Join-Path $PSScriptRoot "stage"
@@ -25,6 +26,17 @@ Copy-Tree "app\ui"
 Copy-Tree "bin"
 Copy-Tree "docs"
 Copy-Item (Join-Path $root "README.md") (Join-Path $stage "README.md")
+
+# Electron desktop shell: entry files + bundled runtime (the installed app opens its own window)
+$appStage = Join-Path $stage "app"
+New-Item -ItemType Directory -Path $appStage -Force | Out-Null
+Copy-Item (Join-Path $root "app\main.cjs"), (Join-Path $root "app\preload.cjs"), (Join-Path $root "app\package.json") $appStage
+$electronDist = Join-Path $root "app\node_modules\electron\dist"
+if (-not (Test-Path $electronDist)) { throw "electron dist missing at $electronDist - run npm install in app\" }
+$edStage = Join-Path $appStage "node_modules\electron\dist"
+robocopy $electronDist $edStage /E /NFL /NDL /NJH /NJS /NP | Out-Null
+if ($LASTEXITCODE -ge 8) { throw "robocopy electron dist failed ($LASTEXITCODE)" }
+$global:LASTEXITCODE = 0
 
 $csc = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR "Microsoft.NET\Framework\v4.0.30319\csc.exe" }

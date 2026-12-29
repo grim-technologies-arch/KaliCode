@@ -7,6 +7,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# installer build staging / release-only setup exe
+# installer build staging / release artifacts (dist exes are >100 MB release assets, kept out of git)
 tools/installer/stage/
-dist/*Setup*.exe
+dist/

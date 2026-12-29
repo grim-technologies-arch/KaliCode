@@ -6,7 +6,8 @@ const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..");
-const NODE = process.env.KALICODE_NODE || "node";
+// Installed/portable layouts carry node.exe beside app\; repo checkouts rely on PATH.
+const NODE = process.env.KALICODE_NODE || (fs.existsSync(path.join(ROOT, "node.exe")) ? path.join(ROOT, "node.exe") : "node");
 const ENGINE_URL = (process.env.KALICODE_URL || "http://127.0.0.1:47800").replace(/\/+$/, "");
 let win, engineChild;
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));

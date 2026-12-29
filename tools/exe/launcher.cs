@@ -42,6 +42,20 @@ static class KaliCodeLauncher
             string runtime = LocalRuntime();
             if (runtime == null) runtime = EnsureRuntime(baseDir, stamp);
 
+            bool headless = Environment.GetEnvironmentVariable("KALICODE_NO_BROWSER") == "1";
+            // Desktop app first: if Electron ships with the runtime, start the native window
+            // (app\main.cjs ensures the engine itself); browser/Edge is only the fallback.
+            string appDir = Path.Combine(runtime, "app");
+            string electron = Path.Combine(appDir, "node_modules", "electron", "dist", "electron.exe");
+            if (!headless && File.Exists(electron) && File.Exists(Path.Combine(appDir, "main.cjs")))
+            {
+                var ep = new ProcessStartInfo(electron, "\"" + appDir + "\"");
+                ep.WorkingDirectory = runtime;
+                ep.UseShellExecute = false;
+                Process.Start(ep);
+                return 0;
+            }
+
             bool up = EngineUp(url);
             if (!up)
             {
@@ -69,7 +83,7 @@ static class KaliCodeLauncher
                 Fail("KaliCode engine did not answer at " + url + " within 60 seconds.\r\nCheck " + Path.Combine(baseDir, "logs", "engine.log") + " and engine-" + new Uri(url).Port + "-stderr.log, then run the engine by hand:\r\nnode \"" + Path.Combine(runtime, "engine", "kalicode.mjs") + "\" up");
                 return 1;
             }
-            if (Environment.GetEnvironmentVariable("KALICODE_NO_BROWSER") == "1") return 0;
+            if (headless) return 0;
             OpenUi(url);
             return 0;
         }

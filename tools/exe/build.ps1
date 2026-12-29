@@ -1,7 +1,8 @@
 # language: PowerShell, file: tools/exe/build.ps1
 # Builds dist\KaliCode.exe: a portable win-x64 launcher with the whole runtime embedded
-# (node.exe + engine\ + app\ui\ + bin\wireproxy.exe + docs) as the resource KaliCode.payload.zip.
-# Needs: node.exe on PATH (or C:\Program Files\nodejs), csc.exe from .NET Framework 4.x.
+# (node.exe + engine\ + Electron app\ + app\ui\ + bin\wireproxy.exe + docs) as the resource KaliCode.payload.zip.
+# Needs: node.exe on PATH (or C:\Program Files\nodejs), csc.exe from .NET Framework 4.x,
+# and app\node_modules\electron\dist (npm install in app\).
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 $work = Join-Path $env:TEMP "kalicode-exe-build"
@@ -27,6 +28,17 @@ Copy-Tree "bin"
 Copy-Tree "docs"
 Copy-Item (Join-Path $root "KaliCode.cmd") $stage
 Copy-Item (Join-Path $root "README.md") $stage
+
+# desktop shell: Electron entry files + bundled Electron runtime (native window, no browser)
+$appStage = Join-Path $stage "app"
+New-Item -ItemType Directory -Path $appStage -Force | Out-Null
+Copy-Item (Join-Path $root "app\main.cjs"), (Join-Path $root "app\preload.cjs"), (Join-Path $root "app\package.json") $appStage
+$electronDist = Join-Path $root "app\node_modules\electron\dist"
+if (-not (Test-Path $electronDist)) { throw "electron dist missing at $electronDist - run npm install in app\" }
+$edStage = Join-Path $appStage "node_modules\electron\dist"
+robocopy $electronDist $edStage /E /NFL /NDL /NJH /NJS /NP | Out-Null
+if ($LASTEXITCODE -ge 8) { throw "robocopy electron dist failed ($LASTEXITCODE)" }
+$global:LASTEXITCODE = 0
 
 $zip = Join-Path $work "KaliCode.payload.zip"
 Add-Type -AssemblyName System.IO.Compression.FileSystem

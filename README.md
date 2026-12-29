@@ -61,16 +61,19 @@ Releases: <https://github.com/grim-technologies-arch/KaliCode/releases> (tag `v1
 assets below).
 
 - **Installer** — `KaliCode-Setup-1.0.0.exe` (Inno Setup 6, per-user, no admin prompt). Installs
-  the unpacked app to `%LOCALAPPDATA%\Programs\KaliCode` (`KaliCode.exe` local launcher + `node.exe`
-  + `engine\` + `app\ui\` + `bin\wireproxy.exe`), creates Start Menu and optional Desktop shortcuts,
-  registers an uninstaller in Apps & Features. Source: `tools\installer\kalicode.iss`,
+  the unpacked app to `%LOCALAPPDATA%\Programs\KaliCode` (`KaliCode.exe` launcher + `node.exe` +
+  `engine\` + the Electron desktop shell `app\` incl. bundled `app\node_modules\electron\dist` +
+  `app\ui\` + `bin\wireproxy.exe`), creates Start Menu and optional Desktop shortcuts, registers an
+  uninstaller in Apps & Features. Launching `KaliCode.exe` opens the native Electron window — the
+  browser window is only the fallback when Electron is absent. Source: `tools\installer\kalicode.iss`,
   rebuild with `powershell -File tools\installer\build-setup.ps1` (needs Inno Setup 6 ISCC.exe).
-- **Portable exe** — [`dist/KaliCode.exe`](dist/KaliCode.exe) (win-x64), single file, no Node or
-  repo checkout needed. It carries the whole runtime in an embedded zip and on first run extracts
-  it to `%LOCALAPPDATA%\KaliCode\runtime`, starts the engine on `http://127.0.0.1:47800`, and opens
-  the UI in an Edge app window (falls back to the default browser). Rebuild with
-  `powershell -File tools\exe\build.ps1`; source `tools\exe\launcher.cs`. The same launcher binary
-  runs in "local" mode when `node.exe` + `engine\` sit beside it (installed layout).
+- **Portable exe** — [KaliCode.exe](https://github.com/grim-technologies-arch/KaliCode/releases/download/v1.0.0/KaliCode.exe)
+  (win-x64, ~194 MB), single file, no Node or repo checkout needed. It carries the whole runtime —
+  including the Electron shell — in an embedded zip and on first run extracts it to
+  `%LOCALAPPDATA%\KaliCode\runtime`, then starts the desktop app (Electron ensures the engine on
+  `http://127.0.0.1:47800`). Rebuild locally to `dist\KaliCode.exe` (release asset, not tracked in
+  git) with `powershell -File tools\exe\build.ps1`; source `tools\exe\launcher.cs`. The same
+  launcher binary runs in "local" mode when `node.exe` + `engine\` sit beside it (installed layout).
 
 Both keep state in `%LOCALAPPDATA%\KaliCode` (`logs\engine.log` + per-port
 `logs\engine-<port>-stdout.log` / `-stderr.log`). One external piece is still required on the
@@ -87,7 +90,7 @@ Env overrides: `KALICODE_URL` (engine URL), `KALICODE_NO_BROWSER=1` (headless sm
 ```
 KaliCode.cmd                 launcher: UI (Electron) | CLI passthrough
 bin\wireproxy.exe            WireGuard → HTTP CONNECT proxy (UDP :2408 endpoints)
-app\                         Electron 45 shell (needs app\node_modules\electron)
+app\                         Electron 45 shell (app\node_modules\electron; bundled in installer + portable)
   main.cjs  preload.cjs      main process: starts engine if needed, loads http://127.0.0.1:47800/
   ui\index.html app.css app-prompt.css app.js icon.ico   the KaliCode UI shell (served by the engine)
   ui\chat-view.js chat-view.css   built React composer + shell styles (esbuild from ui\chat\src)
